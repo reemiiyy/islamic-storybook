@@ -1,0 +1,1 @@
+Upload index.html and assets/ to GitHub Pages. Audio files mapped by original names and generation order. Sakkal Saad is requested as a local font; no font file is bundled. Add licensed webfont files if available.
