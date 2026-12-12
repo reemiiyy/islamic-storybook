@@ -1,0 +1,32 @@
+name: Upgrade Ahmed story illustrations to full-resolution originals
+on:
+  push:
+    paths:
+      - 'ahmed_day_interactive_story_complete.zip'
+      - '.github/workflows/upgrade-ahmed-images.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Extract high-resolution originals if the story package is uploaded
+        shell: bash
+        run: |
+          if [ ! -f ahmed_day_interactive_story_complete.zip ]; then
+            echo "Waiting for optional story ZIP in repository root."
+            exit 0
+          fi
+          mkdir -p ahmed-day/images
+          unzip -oj ahmed_day_interactive_story_complete.zip 'ahmed-day/images/scene-*.jpg' -d ahmed-day/images
+          for n in 1 2 3 4 5 6 7; do test -s "ahmed-day/images/scene-$n.jpg"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ahmed-day/images/scene-*.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Upgrade Ahmed interactive story scenes to full-resolution images"
+            git push
+          fi
