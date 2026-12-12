@@ -1,0 +1,101 @@
+name: Cache approved Ahmed story images
+on:
+  push:
+    paths:
+      - '.github/workflows/cache-ahmed-scenes.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  save-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+      - name: Download the approved user-owned scene illustrations
+        shell: bash
+        env:
+          SCENE_1: "https://media.canva.com/v2/image-resize/format:JPG/height:133/quality:75/uri:ifs%3A%2F%2FM%2F6efd64bb-a757-4a5f-a983-fdfac301e3f7/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAANt4BlHi-PxiU1LtON5Rj23Cmn2rmcUTKe9pDBOwoMMx&exp=1797066820&osig=AAAAAAAAAAAAAAAAAAAAADjiHdUsdTq8qRZxhKTG8Jb8aAYPuCEud1rZlC4kXye9&signer=media-rpc&token=AAIAAU0AJDZlZmQ2NGJiLWE3NTctNGE1Zi1hOTgzLWZkZmFjMzAxZTNmNwAAAAABommHiaDA7LBJoMshomm8Ewtjal0G-h1xLPGUz0nmdeHnVmBCjQ&x-canva-quality=thumbnail"
+          SCENE_2: "https://media.canva.com/v2/image-resize/format:JPG/height:133/quality:75/uri:ifs%3A%2F%2FM%2Fbcbe8c4a-5166-47fc-82ee-d5c259705479/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAE_C7T1hB_I7cDjBbFRwwoubhd3QudxJcDP4meb0KfCq&exp=1797065972&osig=AAAAAAAAAAAAAAAAAAAAAC1PxdUKQpYbzFuwqPiMYMFUI-75lJOhQSs1RkxQQTmN&signer=media-rpc&token=AAIAAU0AJGJjYmU4YzRhLTUxNjYtNDdmYy04MmVlLWQ1YzI1OTcwNTQ3OQAAAAABoml6mSCc2FTI567IFWbYl0IeSxpYN7nFvc3k6V94kaF8EwXJoA&x-canva-quality=thumbnail"
+          SCENE_3: "https://media.canva.com/v2/image-resize/format:JPG/height:133/quality:75/uri:ifs%3A%2F%2FM%2Fe59c52fe-a881-4436-b02d-c95b8f17eeb5/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAADvTBgCa1LBj4xADaoDofypn4qKtIqVn3zMneOPdM-yE&exp=1797066917&osig=AAAAAAAAAAAAAAAAAAAAAOIBtDjZiZ5uVm5vLQ3Gh1cStxKA0QdSMRgiRHmy7AgX&signer=media-rpc&token=AAIAAU0AJGU1OWM1MmZlLWE4ODEtNDQzNi1iMDJkLWM5NWI4ZjE3ZWViNQAAAAABommJBIhvZEa840dQCN0NlJSdfmJJQqj3RUrdKEEYdBXLoyfeOA&x-canva-quality=thumbnail"
+          SCENE_4: "https://media.canva.com/v2/image-resize/format:JPG/height:133/quality:75/uri:ifs%3A%2F%2FM%2F7fa14690-0e04-4c18-98a0-57d3c4451c93/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAADLDJS7NuPXVxM6h4Xw1j_1n-wHzOqiSFuMn-yNPYhvQ&exp=1797063912&osig=AAAAAAAAAAAAAAAAAAAAABoHgq1pmwtJ6Gbbaw5ACSfyFrtwh3GDUoNCB0MQVmMp&signer=media-rpc&token=AAIAAU0AJDdmYTE0NjkwLTBlMDQtNGMxOC05OGEwLTU3ZDNjNDQ1MWM5MwAAAAABomlbKkBcqlUqx3_3f4d2ZWpOwfrfTQSuQNQRQ0R6TPJeHIecDw&x-canva-quality=thumbnail"
+          SCENE_5: "https://media.canva.com/v2/image-resize/format:JPG/height:133/quality:75/uri:ifs%3A%2F%2FM%2Fc66ff9c2-1545-4212-a707-8ea7e2e57a48/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAAkVODIQIrgcPOa9S6cbLaAMNYFjTWG74YB6ABX6SUwp&exp=1797065854&osig=AAAAAAAAAAAAAAAAAAAAAO7uVZVmySWn5GriX3qdQnuSg9nZcJkbyQ3UqxD8nW8E&signer=media-rpc&token=AAIAAU0AJGM2NmZmOWMyLTE1NDUtNDIxMi1hNzA3LThlYTdlMmU1N2E0OAAAAAABoml4zDD9kwQt4Zy1i3-fSs0tTzIr4URmXDmO-ue490hc8ppxtQ&x-canva-quality=thumbnail"
+          SCENE_6: "https://media.canva.com/v2/image-resize/format:JPG/height:133/quality:75/uri:ifs%3A%2F%2FM%2Fca9085be-ba1d-4c5f-8be7-9ece18b0e15a/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAHFvMIr-Cu2bHip55eQFCKQIIKnZdXR0VB9TjRFXv4cm&exp=1797066007&osig=AAAAAAAAAAAAAAAAAAAAAIW8dHUQaUS7YGmTlck8J9BJV9Rv1U_gixEpSLU040V5&signer=media-rpc&token=AAIAAU0AJGNhOTA4NWJlLWJhMWQtNGM1Zi04YmU3LTllY2UxOGIwZTE1YQAAAAABoml7Idi7QrQ-FT67W62JhMxpHmPNBxMRa8wzkZKnczESmjlR3A&x-canva-quality=thumbnail"
+          SCENE_7: "https://media.canva.com/v2/image-resize/format:JPG/height:133/quality:75/uri:ifs%3A%2F%2FM%2Fff1d00d2-8d0c-4eea-947c-022f646817a6/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAANAkNYDhVD8o4Ft9m31CzCO4ePXVHxpPBL441oQpAxlu&exp=1797067237&osig=AAAAAAAAAAAAAAAAAAAAAL74j4mpTvlscfuV7_LaQPZjJZL-wXtw44l-CBhau_Bi&signer=media-rpc&token=AAIAAU0AJGZmMWQwMGQyLThkMGMtNGVlYS05NDdjLTAyMmY2NDY4MTdhNgAAAAABommN5oh58We1uRMZCPSXSJhl2LgDRrOMfixBcbqV4KANHBhhKw&x-canva-quality=thumbnail"
+        run: |
+          set -e
+          mkdir -p ahmed-day/images
+          original="$SCENE_1"
+          high="${original/height:133/height:1024}"
+          high="${high/width:200/width:1536}"
+          if curl --retry 1 --max-time 35 --fail --silent --show-error --location "$high" -o "ahmed-day/images/scene-1.jpg"; then
+            echo "Scene 1: requested full size"
+          else
+            curl --retry 1 --max-time 35 --fail --silent --show-error --location "$original" -o "ahmed-day/images/scene-1.jpg"
+            echo "Scene 1: downloaded preview fallback"
+          fi
+          original="$SCENE_2"
+          high="${original/height:133/height:1024}"
+          high="${high/width:200/width:1536}"
+          if curl --retry 1 --max-time 35 --fail --silent --show-error --location "$high" -o "ahmed-day/images/scene-2.jpg"; then
+            echo "Scene 2: requested full size"
+          else
+            curl --retry 1 --max-time 35 --fail --silent --show-error --location "$original" -o "ahmed-day/images/scene-2.jpg"
+            echo "Scene 2: downloaded preview fallback"
+          fi
+          original="$SCENE_3"
+          high="${original/height:133/height:1024}"
+          high="${high/width:200/width:1536}"
+          if curl --retry 1 --max-time 35 --fail --silent --show-error --location "$high" -o "ahmed-day/images/scene-3.jpg"; then
+            echo "Scene 3: requested full size"
+          else
+            curl --retry 1 --max-time 35 --fail --silent --show-error --location "$original" -o "ahmed-day/images/scene-3.jpg"
+            echo "Scene 3: downloaded preview fallback"
+          fi
+          original="$SCENE_4"
+          high="${original/height:133/height:1024}"
+          high="${high/width:200/width:1536}"
+          if curl --retry 1 --max-time 35 --fail --silent --show-error --location "$high" -o "ahmed-day/images/scene-4.jpg"; then
+            echo "Scene 4: requested full size"
+          else
+            curl --retry 1 --max-time 35 --fail --silent --show-error --location "$original" -o "ahmed-day/images/scene-4.jpg"
+            echo "Scene 4: downloaded preview fallback"
+          fi
+          original="$SCENE_5"
+          high="${original/height:133/height:1024}"
+          high="${high/width:200/width:1536}"
+          if curl --retry 1 --max-time 35 --fail --silent --show-error --location "$high" -o "ahmed-day/images/scene-5.jpg"; then
+            echo "Scene 5: requested full size"
+          else
+            curl --retry 1 --max-time 35 --fail --silent --show-error --location "$original" -o "ahmed-day/images/scene-5.jpg"
+            echo "Scene 5: downloaded preview fallback"
+          fi
+          original="$SCENE_6"
+          high="${original/height:133/height:1024}"
+          high="${high/width:200/width:1536}"
+          if curl --retry 1 --max-time 35 --fail --silent --show-error --location "$high" -o "ahmed-day/images/scene-6.jpg"; then
+            echo "Scene 6: requested full size"
+          else
+            curl --retry 1 --max-time 35 --fail --silent --show-error --location "$original" -o "ahmed-day/images/scene-6.jpg"
+            echo "Scene 6: downloaded preview fallback"
+          fi
+          original="$SCENE_7"
+          high="${original/height:133/height:1024}"
+          high="${high/width:200/width:1536}"
+          if curl --retry 1 --max-time 35 --fail --silent --show-error --location "$high" -o "ahmed-day/images/scene-7.jpg"; then
+            echo "Scene 7: requested full size"
+          else
+            curl --retry 1 --max-time 35 --fail --silent --show-error --location "$original" -o "ahmed-day/images/scene-7.jpg"
+            echo "Scene 7: downloaded preview fallback"
+          fi
+          file ahmed-day/images/scene-*.jpg
+      - name: Permanently commit the scenes to GitHub
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ahmed-day/images/scene-*.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Cache Ahmed's seven educational story images"
+            git push
+          fi
